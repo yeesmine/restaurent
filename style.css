@@ -1,633 +1,169 @@
-/* ==========================================================================
-   Dar – feuille de style
-   Organisation : 1. Variables  2. Base  3. Utilitaires  4. En-tête et navigation
-                  5. Accueil  6. Boutons  7. Sections  8. Carte  9. À propos
-                  10. Formulaire  11. Pied de page  12. Écrans larges  13. Mouvement réduit
-   ========================================================================== */
-
-/* 1. Variables (jetons de design) ------------------------------------------ */
+/* Couleurs centralisées : une seule modification suffit pour changer le thème */
 :root {
-  --color-wall: #f6f8f5;          /* badigeon à la chaux */
-  --color-surface: #ffffff;
-  --color-ink: #14202e;
-  --color-muted: #4f5b6b;
-  --color-blue: #5941f6;          /* bleu des portes de la médina */
-  --color-blue-deep: #3b0fea9e;
-  --color-saffron: #e8b33a;
-  --color-border: #d9dfe6;
-  --color-error: #a3261a;
-  --color-focus: var(--color-blue);
-
-  --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 3rem;
-  --space-xl: clamp(3.5rem, 9vw, 6rem);
-
-  --radius: 0.375rem;
-  --header-height: 4rem;
-  --transition: 200ms ease;
+  --ink: #17203a;
+  --paper: #eef1f8;
+  --card: #ffffff;
+  --player: #1d4ed8;
+  --computer: #18b43f;
 }
 
-/* 2. Base ------------------------------------------------------------------- */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
 body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--color-ink);
-  background-color: var(--color-wall);
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.7rem, 7vw, 2.6rem);
 }
 
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--font-heading);
-  line-height: 1.15;
+h2 {
+  font-size: 1.1rem;
 }
 
-p,
-ul,
-dl {
-  margin: 0;
-}
-
-ul {
-  padding: 0;
-  list-style: none;
-}
-
-a {
-  color: var(--color-blue);
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
-/* 3. Utilitaires ------------------------------------------------------------ */
-.container {
-  width: min(100% - 2rem, 70rem);
-  margin-inline: auto;
-}
-
-.container--narrow {
-  width: min(100% - 2rem, 40rem);
-}
-
+/* Masqué à l'écran mais lu par les lecteurs d'écran */
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  top: var(--space-xs);
-  left: var(--space-xs);
-  z-index: 100;
-  padding: var(--space-xs) var(--space-sm);
-  color: var(--color-ink);
-  background-color: var(--color-saffron);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-/* 4. En-tête et navigation -------------------------------------------------- */
-.site-header {
-  --color-focus: var(--color-saffron);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  color: #ffffff;
-  background-color: var(--color-blue);
-  border-bottom: 3px solid var(--color-saffron);
-}
-
-.site-header__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  min-height: var(--header-height);
-}
-
-.brand {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.nav__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-md);
-}
-
-.nav__link {
-  display: inline-block;
-  padding: 0.5rem 0;
-  color: #ffffff;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: border-color var(--transition);
-}
-
-.nav__link:hover {
-  border-bottom-color: var(--color-saffron);
-}
-
-.nav__link--cta {
-  padding: 0.5rem 1.1rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  background-color: var(--color-saffron);
-  border-radius: var(--radius);
-}
-
-.nav__link--cta:hover {
-  border-bottom-color: transparent;
-  background-color: #f3c55a;
-}
-
-/* Le bouton hamburger n'existe qu'en mobile, une fois activé par JavaScript. */
-.nav__toggle {
-  display: none;
-}
-
-.nav__toggle-icon,
-.nav__toggle-icon::before,
-.nav__toggle-icon::after {
-  display: block;
-  width: 1.5rem;
-  height: 2px;
-  background-color: currentColor;
-  transition: transform var(--transition), background-color var(--transition);
-}
-
-.nav__toggle-icon {
-  position: relative;
-}
-
-.nav__toggle-icon::before,
-.nav__toggle-icon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-
-.nav__toggle-icon::before {
-  top: -7px;
-}
-
-.nav__toggle-icon::after {
-  top: 7px;
-}
-
-/* Icône : trois barres → croix quand le menu est ouvert */
-.nav__toggle[aria-expanded="true"] .nav__toggle-icon {
-  background-color: transparent;
-}
-
-.nav__toggle[aria-expanded="true"] .nav__toggle-icon::before {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.nav__toggle[aria-expanded="true"] .nav__toggle-icon::after {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile : valeur à garder synchronisée avec MOBILE_NAV_QUERY dans script.js */
-@media (max-width: 48em) {
-  .site-header__inner {
-    flex-wrap: nowrap;
-  }
-
-  .nav__toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    color: #ffffff;
-    background: none;
-    border: 1px solid rgb(255 255 255 / 0.5);
-    border-radius: var(--radius);
-    cursor: pointer;
-  }
-
-  .nav__toggle[hidden] {
-    display: none;
-  }
-
-  .nav--collapsible .nav__list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: var(--space-xs) 1rem var(--space-sm);
-    background-color: var(--color-blue-deep);
-    border-bottom: 3px solid var(--color-saffron);
-  }
-
-  .nav--collapsible:not(.nav--open) .nav__list {
-    display: none;
-  }
-
-  .nav--collapsible .nav__link {
-    display: block;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid rgb(255 255 255 / 0.15);
-  }
-
-  .nav--collapsible .nav__link--cta {
-    margin-top: var(--space-sm);
-    text-align: center;
-    border-bottom: 0;
-  }
-}
-
-/* 5. Accueil ---------------------------------------------------------------- */
-.hero {
-  --color-focus: var(--color-saffron);
-  display: flex;
-  align-items: center;
-  min-height: min(80vh, 38rem);
-  padding-block: var(--space-xl);
-  color: #ffffff;
-  /* Motif de carreaux inspiré des faïences de Nabeul, sous un voile bleu. */
-  background-color: var(--color-blue-deep);
-  background-image:
-    linear-gradient(105deg, var(--color-blue-deep) 25%, rgb(15 44 86 / 0.55)),
-    conic-gradient(from 45deg at 50% 50%, #1d4c91 0 25%, transparent 0 50%, #1d4c91 0 75%, transparent 0);
-  background-size: auto, 4rem 4rem;
-}
-
-.hero__content {
+.scoreboard {
   display: grid;
-  gap: var(--space-md);
-  justify-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }
 
-.hero__title {
-  font-size: clamp(3rem, 12vw, 6.5rem);
-  letter-spacing: -0.01em;
-}
-
-.hero__tagline {
-  max-width: 32rem;
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-  color: #e6edf6;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
-}
-
-/* 6. Boutons ---------------------------------------------------------------- */
-.button {
-  display: inline-block;
-  padding: 0.8rem 1.6rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--color-ink);
-  text-align: center;
-  text-decoration: none;
-  background-color: var(--color-saffron);
-  border: 2px solid var(--color-saffron);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.button:hover {
-  background-color: #f3c55a;
-  border-color: #f3c55a;
-}
-
-.button--outline {
-  color: #ffffff;
-  background-color: transparent;
-  border-color: #ffffff;
-}
-
-.button--outline:hover {
-  color: var(--color-ink);
-  background-color: #ffffff;
-  border-color: #ffffff;
-}
-
-/* 7. Sections --------------------------------------------------------------- */
-.section {
-  padding-block: var(--space-xl);
-  /* Évite que l'en-tête collant masque le titre après un clic sur un lien d'ancre. */
-  scroll-margin-top: var(--header-height);
-}
-
-.section--tinted {
-  background-color: #e9eff6;
-}
-
-.section__title {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  color: var(--color-blue-deep);
-}
-
-.section__intro {
-  max-width: 40rem;
-  margin-top: var(--space-sm);
-  color: var(--color-muted);
-}
-
-/* 8. Carte des plats -------------------------------------------------------- */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
-.dish {
+.score {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-}
-
-.dish:hover,
-.dish:focus-within {
-  border-color: var(--color-saffron);
-  box-shadow: 0 0.75rem 1.5rem rgb(15 44 86 / 0.15);
-  transform: translateY(-0.4rem);
-}
-
-.dish__media {
-  overflow: hidden;
-}
-
-.dish__image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-
-.dish:hover .dish__image,
-.dish:focus-within .dish__image {
-  transform: scale(1.06);
-}
-
-.dish__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-}
-
-.dish__category {
-  font-size: 0.875rem;
-  color: var(--color-muted);
-}
-
-.dish__name {
-  font-size: 1.35rem;
-  color: var(--color-blue-deep);
-}
-
-.dish__description {
-  flex: 1;
-  color: var(--color-muted);
-}
-
-.dish__price {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-blue);
-}
-
-/* 9. À propos --------------------------------------------------------------- */
-.values {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
-.values__item {
-  display: grid;
-  gap: var(--space-xs);
-  padding-left: var(--space-sm);
-  border-left: 4px solid var(--color-saffron);
-}
-
-.values__title {
-  font-size: 1.25rem;
-  color: var(--color-blue-deep);
-}
-
-/* 10. Formulaire de réservation -------------------------------------------- */
-.form {
-  display: grid;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-  padding: var(--space-md);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-.field {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.field__label {
-  font-weight: 600;
-}
-
-.field__control {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--color-ink);
-  background-color: #ffffff;
-  border: 1px solid #6b7686;
-  border-radius: var(--radius);
-}
-
-.field__control[aria-invalid="true"] {
-  border-color: var(--color-error);
-  box-shadow: 0 0 0 1px var(--color-error);
-}
-
-.field__error {
-  min-height: 0;
-  font-size: 0.9rem;
-  color: var(--color-error);
-}
-
-.field__error:empty {
-  display: none;
-}
-
-.form__footer {
-  display: grid;
-  gap: var(--space-sm);
-}
-
-.form__status {
-  font-weight: 600;
-  color: var(--color-blue-deep);
-}
-
-.form__status:empty {
-  display: none;
-}
-
-.form__status--error {
-  color: var(--color-error);
-}
-
-/* 11. Pied de page ---------------------------------------------------------- */
-.site-footer {
-  --color-focus: var(--color-saffron);
-  padding-block: var(--space-lg) var(--space-md);
-  color: #e6edf6;
-  background-color: var(--color-blue-deep);
-  border-top: 3px solid var(--color-saffron);
-}
-
-.site-footer a {
-  color: #ffffff;
-}
-
-.site-footer__inner {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.site-footer__title {
-  margin-bottom: var(--space-sm);
-  font-size: 1.35rem;
-  color: #ffffff;
-}
-
-.hours {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.35rem var(--space-md);
-}
-
-.hours dt {
-  font-weight: 600;
-}
-
-.hours dd {
   margin: 0;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  color: var(--card);
 }
 
-.contact {
+.score--player {
+  background: var(--player);
+}
+
+.score--computer {
+  background: var(--computer);
+}
+
+.score output {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hands {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.hand {
+  font-size: clamp(3.5rem, 18vw, 6rem);
+}
+
+/* Classe ajoutée par JavaScript à chaque manche */
+.hand--shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  25%, 75% { transform: translateY(-1rem); }
+  50% { transform: translateY(0.25rem); }
+}
+
+.message {
+  min-height: 3rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Une colonne sur mobile */
+.choices {
   display: grid;
-  gap: 0.5rem;
-  font-style: normal;
+  gap: 0.75rem;
 }
 
-.site-footer__legal {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-sm);
-  font-size: 0.875rem;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
 }
 
-/* 12. Écrans larges --------------------------------------------------------- */
-@media (min-width: 48.0625em) {
-  .form {
-    grid-template-columns: repeat(2, 1fr);
-    padding: var(--space-lg);
-  }
+.choice {
+  padding: 0.9rem;
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
 
-  /* Le nom, puis le bouton, occupent toute la largeur ; le reste se range par paires. */
-  .field:first-child,
-  .form__footer {
-    grid-column: 1 / -1;
-  }
+.choice:active:enabled {
+  transform: translateY(4px);
+  box-shadow: none;
+}
 
-  .site-footer__inner {
-    grid-template-columns: repeat(2, minmax(0, 20rem));
-    justify-content: space-between;
-  }
+button:focus-visible {
+  outline: 3px solid var(--player);
+  outline-offset: 3px;
+}
 
-  .form__footer {
-    grid-template-columns: auto 1fr;
-    align-items: center;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.reset {
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  color: var(--card);
+  background: var(--ink);
+}
+
+.history ul {
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  padding: 0.4rem;
+  border-bottom: 1px solid #c5cbda;
+}
+
+/* Trois colonnes à partir de la tablette */
+@media (min-width: 32rem) {
+  .choices {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* 13. Mouvement réduit ------------------------------------------------------ */
+/* Respecte le réglage système « réduire les animations » */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .hand--shake {
+    animation: none;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
-
-  .dish:hover,
-  .dish:focus-within,
-  .dish:hover .dish__image,
-  .dish:focus-within .dish__image {
-    transform: none;
+  .choice {
+    transition: none;
   }
 }
