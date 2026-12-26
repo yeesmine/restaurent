@@ -3,50 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pierre, feuille, ciseaux</title>
+  <meta name="description" content="Darna, restaurant de cuisine tunisienne traditionnelle. Découvrez notre carte et réservez votre table en ligne.">
+  <title>Darna - Cuisine tunisienne traditionnelle</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Pierre, feuille, ciseaux</h1>
-    <p>Le premier à 5 points gagne la partie.</p>
+  <a class="skip-link" href="#accueil">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="#accueil">Darna</a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <!-- Masqué par défaut : le script l'active, ce qui garde la navigation utilisable sans JavaScript. -->
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
+          <span class="nav__toggle-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <ul class="nav__list" id="menu-principal">
+          <li><a class="nav__link" href="#accueil">Accueil</a></li>
+          <li><a class="nav__link" href="#carte">La carte</a></li>
+          <li><a class="nav__link" href="#apropos">À propos</a></li>
+          <li><a class="nav__link nav__link--cta" href="#reservation">Réserver</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="scoreboard" aria-labelledby="titre-score">
-      <h2 id="titre-score" class="visually-hidden">Scores</h2>
-      <p class="score score--player">Vous <output id="player-score">0</output></p>
-      <p class="score score--computer">Ordinateur <output id="computer-score">0</output></p>
-    </section>
-
-    <section class="arena" aria-labelledby="titre-manche">
-      <h2 id="titre-manche" class="visually-hidden">Manche en cours</h2>
-      <div class="hands" aria-hidden="true">
-        <span id="player-hand" class="hand">❔</span>
-        <span>contre</span>
-        <span id="computer-hand" class="hand">❔</span>
+    <section class="hero" id="accueil" aria-labelledby="titre-accueil">
+      <div class="hero__content container">
+        <h1 class="hero__title" id="titre-accueil">Darna</h1>
+        <p class="hero__tagline">La cuisine tunisienne de nos grands-mères, servie dans une maison de la médina.</p>
+        <p class="hero__actions">
+          <a class="button" href="#reservation">Réserver une table</a>
+          <a class="button button--outline" href="#carte">Voir la carte</a>
+        </p>
       </div>
-      <p id="message" class="message" role="status">Choisissez un coup pour commencer.</p>
     </section>
 
-    <section class="choices" aria-labelledby="titre-choix">
-      <h2 id="titre-choix" class="visually-hidden">Votre coup</h2>
-      <button type="button" class="choice" data-choice="rock"><span aria-hidden="true">✊</span> Pierre</button>
-      <button type="button" class="choice" data-choice="paper"><span aria-hidden="true">✋</span> Feuille</button>
-      <button type="button" class="choice" data-choice="scissors"><span aria-hidden="true">✌️</span> Ciseaux</button>
+    <section class="section" id="carte" aria-labelledby="titre-carte">
+      <div class="container">
+        <h2 class="section__title" id="titre-carte">La carte</h2>
+        <p class="section__intro">Des recettes simples, cuisinées chaque jour avec des produits du marché. Tous les prix sont en dinars tunisiens (TND), service compris.</p>
+
+        <ul class="menu-grid">
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/brik.jpg" alt="Brik à l'œuf doré, servi avec un quartier de citron" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Entrée</p>
+                <h3 class="dish__name">Brik à l'œuf</h3>
+                <p class="dish__description">Feuille de malsouka croustillante, œuf coulant, thon, câpres et persil.</p>
+                <p class="dish__price">6 TND</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/salade mechouia.jpg" alt="Assiette de salade méchouia rouge garnie d'œuf et de thon" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Entrée</p>
+                <h3 class="dish__name">Salade méchouia</h3>
+                <p class="dish__description">Poivrons et tomates grillés au feu, ail, carvi et huile d'olive, avec du thon et un œuf.</p>
+                <p class="dish__price">7 TND</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/couscous.jpg" alt="Monticule de couscous avec agneau, pois chiches et carottes" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Plat</p>
+                <h3 class="dish__name">Couscous à l'agneau</h3>
+                <p class="dish__description">Semoule fine roulée à la main, agneau fondant, légumes de saison et pois chiches.</p>
+                <p class="dish__price">24 TND</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/loup grillé.jpg" alt="Loup grillé avec des rondelles de citron" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Plat</p>
+                <h3 class="dish__name">Loup grillé</h3>
+                <p class="dish__description">Poisson du jour grillé au charbon, sauce chermoula et légumes sautés.</p>
+                <p class="dish__price">28 TND</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/tajine.jpg" alt="Part de tajine tunisien doré parsemé de persil" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Plat</p>
+                <h3 class="dish__name">Tajine tunisien</h3>
+                <p class="dish__description">Gratin d'œufs au poulet effiloché, fromage et persil, doré au four.</p>
+                <p class="dish__price">16 TND</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="dish">
+              <div class="dish__media">
+                <img class="dish__image" src="images/asida.jpg" alt="asidet zgougou" width="400" height="300" loading="lazy">
+              </div>
+              <div class="dish__body">
+                <p class="dish__category">Dessert</p>
+                <h3 class="dish__name"> Asidet zgougou</h3>
+                <p class="dish__description">.pâte de zgougou (graines de pin d'Alep), de farine, d'eau et de sucre. Elle est généreusement décorée d'une crème pâtissière et de fruits secs</p>
+                <p class="dish__price">16 TND</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <button type="button" id="reset" class="reset">Réinitialiser</button>
+    <section class="section section--tinted" id="apropos" aria-labelledby="titre-apropos">
+      <div class="container">
+        <h2 class="section__title" id="titre-apropos">À propos</h2>
+        <p class="section__intro">Darna est né du désir de faire revivre les repas du dimanche en famille. Notre cuisine est celle que l'on prépare chez soi : lente, généreuse et sans artifice.</p>
 
-    <section class="history" aria-labelledby="titre-historique">
-      <h2 id="titre-historique">Historique des manches</h2>
-      <ul id="history"></ul>
+        <ul class="values">
+          <li class="values__item">
+            <h3 class="values__title">Produits du marché</h3>
+            <p>Légumes, poissons et viandes sont choisis chaque matin auprès de producteurs locaux.</p>
+          </li>
+          <li class="values__item">
+            <h3 class="values__title">Recettes de famille</h3>
+            <p>Le couscous est roulé à la main et la harissa préparée sur place, comme autrefois.</p>
+          </li>
+          <li class="values__item">
+            <h3 class="values__title">Accueil sans façon</h3>
+            <p>Notre équipe vous reçoit comme à la maison, que vous veniez seul ou à douze.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="reservation" aria-labelledby="titre-reservation">
+      <div class="container container--narrow">
+        <h2 class="section__title" id="titre-reservation">Réserver une table</h2>
+        <p class="section__intro">Choisissez une date, un service et le nombre de convives. Nous sommes fermés le lundi.</p>
+
+        <form class="form" id="reservation-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="name">Nom et prénom</label>
+            <input class="field__control" type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="field__error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="phone">Téléphone</label>
+            <input class="field__control" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="20 123 456" required aria-describedby="phone-error">
+            <p class="field__error" id="phone-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="date">Date</label>
+            <input class="field__control" type="date" id="date" name="date" required aria-describedby="date-error">
+            <p class="field__error" id="date-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="service">Service</label>
+            <select class="field__control" id="service" name="service" required aria-describedby="service-error">
+              <option value="">Choisir un service</option>
+              <option value="dejeuner">Déjeuner (12h - 15h)</option>
+              <option value="diner">Dîner (19h - 23h)</option>
+            </select>
+            <p class="field__error" id="service-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="guests">Nombre de personnes</label>
+            <input class="field__control" type="number" id="guests" name="guests" min="1" max="12" step="1" inputmode="numeric" required aria-describedby="guests-error">
+            <p class="field__error" id="guests-error"></p>
+          </div>
+
+          <div class="form__footer">
+            <button class="button" type="submit">Envoyer la demande</button>
+            <p class="form__status" role="status"></p>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>TP Programmation Web, ESEN La Manouba</p>
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <section aria-labelledby="titre-horaires">
+        <h2 class="site-footer__title" id="titre-horaires">Horaires</h2>
+        <dl class="hours">
+          <dt>Mardi - Dimanche</dt>
+          <dd>12h - 15h et 19h - 23h</dd>
+          <dt>Lundi</dt>
+          <dd>Fermé</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="titre-contact">
+        <h2 class="site-footer__title" id="titre-contact">Coordonnées</h2>
+        <address class="contact">
+          <p>12 rue de la Médina<br>Tunis, Tunisie</p>
+          <p><a href="tel:+21671000000">+216 71 000 000</a></p>
+          <p><a href="mailto:contact@darna.gmail.com">contact@darna.gmail.com</a></p>
+        </address>
+      </section>
+    </div>
+    <p class="site-footer__legal container">© 2026 Darna - Restaurant fictif crée pour le TP de programmation web (ESEN).</p>
   </footer>
 </body>
 </html>
